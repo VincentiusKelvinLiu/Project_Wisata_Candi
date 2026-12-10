@@ -103,7 +103,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       return InkWell(
                         onTap: () async {
                           await Navigator.push(
-                            context, 
+                            context,
                             MaterialPageRoute(
                               builder: (context) => DetailScreen(candi: candi),
                             ),
@@ -117,12 +117,12 @@ class _SearchScreenState extends State<SearchScreen> {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                width: 100,
-                                height: 100,
-                                child: Hero(
-                                  tag: candi.imageAsset,
+                              Hero(
+                                tag: candi.imageAsset,
+                                child: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  width: 100,
+                                  height: 100,
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(10),
                                     child: Image.asset(
