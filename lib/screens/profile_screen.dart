@@ -22,8 +22,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   int favoriteCandiCount = 0;
   late Color iconColor;
 
-  String profileImagePath = '';
-  final ImagePicker _imagePicker = ImagePicker();
+  String _imageFile = '';
+  final ImagePicker picker = ImagePicker();
 
   // Mengambil data pengguna dari SharedPreferences
   Future<void> loadUserData() async {
@@ -128,7 +128,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       isSignedIn = false;
       fullName = '';
       userName = '';
-      profileImagePath = '';
+      _imageFile = '';
     });
   }
 
@@ -188,13 +188,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!mounted) return;
 
     setState(() {
-      profileImagePath = savedPath;
+      _imageFile = savedPath;
     });
   }
 
-  Future<void> pickProfileImage(ImageSource source) async {
+  Future<void> _getImage(ImageSource source) async {
     try {
-      final XFile? selectedImage = await _imagePicker.pickImage(
+      final XFile? selectedImage = await picker.pickImage(
         source: source,
         imageQuality: 85,
       );
@@ -211,14 +211,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
 
       setState(() {
-        profileImagePath = selectedImage.path;
+        _imageFile = selectedImage.path;
       });
     } catch (e) {
       debugPrint('Gagal memilih gambar profil: $e');
     }
   }
 
-  Future<void> showImagePicker() async {
+  Future<void> _showPicker() async {
     await showModalBottomSheet<void>(
       context: context,
       builder: (BuildContext bottomSheetContext) {
@@ -237,7 +237,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 title: const Text('Galeri'),
                 onTap: () async {
                   Navigator.of(bottomSheetContext).pop();
-                  await pickProfileImage(ImageSource.gallery);
+                  await _getImage(ImageSource.gallery);
                 },
               ),
               ListTile(
@@ -245,7 +245,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 title: const Text('Kamera'),
                 onTap: () async {
                   Navigator.of(bottomSheetContext).pop();
-                  await pickProfileImage(ImageSource.camera);
+                  await _getImage(ImageSource.camera);
                 },
               ),
             ],
@@ -290,8 +290,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             backgroundColor: Colors.deepPurple[50],
                             backgroundImage: !isSignedIn
                                 ? null
-                                : profileImagePath.isNotEmpty && File(profileImagePath).existsSync()
-                                ? FileImage(File(profileImagePath))
+                                : _imageFile.isNotEmpty && File(_imageFile).existsSync()
+                                ? FileImage(File(_imageFile))
                                 : const AssetImage('images/placeholder_image.png'),
                             child: !isSignedIn
                                 ? const Icon(
@@ -304,7 +304,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         if (isSignedIn)
                         IconButton(
-                          onPressed: showImagePicker,
+                          onPressed: _showPicker,
                           icon: Icon(
                             Icons.camera_alt,
                             color: Colors.deepPurple[50],
