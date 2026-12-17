@@ -287,12 +287,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           child: CircleAvatar(
                             radius: 50,
-                            backgroundImage:
-                                profileImagePath.isNotEmpty && File(profileImagePath).existsSync()
+                            backgroundColor: Colors.deepPurple[50],
+                            backgroundImage: !isSignedIn
+                                ? null
+                                : profileImagePath.isNotEmpty && File(profileImagePath).existsSync()
                                 ? FileImage(File(profileImagePath))
-                                : const AssetImage(
-                                    'images/placeholder_image.png',
-                                  ),
+                                : const AssetImage('images/placeholder_image.png'),
+                            child: !isSignedIn
+                                ? const Icon(
+                                    Icons.person,
+                                    size: 60,
+                                    color: Colors.deepPurple,
+                                  )
+                                : null,
                           ),
                         ),
                         if (isSignedIn)
